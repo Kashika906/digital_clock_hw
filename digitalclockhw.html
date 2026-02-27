@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pastel Digital Clock</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+        }
+
+        .clock-container {
+            background: #ffffffcc;
+            backdrop-filter: blur(15px);
+            padding: 40px 60px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .time {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #6c63ff;
+            letter-spacing: 3px;
+        }
+
+        .date {
+            margin-top: 15px;
+            font-size: 1.3rem;
+            color: #ff7eb3;
+        }
+
+        .day {
+            margin-top: 8px;
+            font-size: 1.1rem;
+            color: #4ecdc4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container">
+        <div class="time" id="time"></div>
+        <div class="date" id="date"></div>
+        <div class="day" id="day"></div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+
+            hours = hours < 10 ? "0" + hours : hours;
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            const timeString = `${hours}:${minutes}:${seconds}`;
+
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString(undefined, options);
+
+            const dayString = now.toLocaleDateString(undefined, { weekday: 'long' });
+
+            document.getElementById("time").innerText = timeString;
+            document.getElementById("date").innerText = dateString;
+            document.getElementById("day").innerText = dayString;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+
+</body>
+</html>
